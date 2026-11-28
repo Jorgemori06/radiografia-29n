@@ -1716,9 +1716,9 @@ function dhondt(votes, M){
   const seats = votes.map(()=>0), quot = [];
   votes.forEach((v,i)=>{ for(let d=1; d<=M; d++) quot.push({i,d,q:v/d}); });
   quot.sort((a,b)=>b.q-a.q || a.i-b.i);
-  const win = new Set(); let last = null;
-  quot.slice(0,M).forEach(w=>{ if(w.q>0){ seats[w.i]++; win.add(w.i+"-"+w.d); last = w; } });
-  return {seats, win, last};
+  const win = new Set(); let last = null; const order = [];
+  quot.slice(0,M).forEach(w=>{ if(w.q>0){ seats[w.i]++; win.add(w.i+"-"+w.d); last = w; order.push(w); } });
+  return {seats, win, last, order};
 }
 function provSeats(name){
   const p = PROV[name]; if(!p) return 5;
@@ -1777,7 +1777,7 @@ function renderSim(){
   const pc = raw.map(v=> real ? v : v/total*100);
   const barrier = $("#simBarrier").checked;
   const eff = pc.map(v=> (barrier && v<3) ? 0 : v);
-  const {seats, win, last} = dhondt(eff, M);
+  const {seats, win, last, order: seatOrder} = dhondt(eff, M);
   const guar = 100/(M+1);
   const showOff = real && M === (R23BY[$("#simProv").value]||{}).seats;
   const order = pc.map((v,i)=>i).sort((a,b)=>pc[b]-pc[a]);
@@ -1798,7 +1798,7 @@ function renderSim(){
       return {i, need: Math.max(0, lq*(seats[i]+1) - pc[i]), barrier:false};
     }).filter(c=>c.need>0.0001).sort((a,b)=>a.need-b.need).slice(0,3);
     close = `<p>El último escaño fue para <b style="color:${simLists[last.i].color}">${simLists[last.i].name}</b>.</p>` +
-      (cands.length ? `<ul class="mt-1 space-y-1">${cands.map(c=>`<li>· A <b style="color:${simLists[c.i].color}">${simLists[c.i].name}</b> le faltaron ${c.need<0.1?"<b>menos de 0,1 puntos</b>":`unos <b>${f1(c.need)} puntos</b>`} ${c.barrier?"para superar la barrera del 3%":(seats[c.i]?"para un escaño más":"para su primer escaño")}.</li>`).join("")}</ul>` : "") + (cands.some(c=>c.need<0.3) ? `<p class="text-xs text-slate-500">Margen muy ajustado: aquí se usan porcentajes redondeados a un decimal, y el escaño real lo decidieron los votos exactos.</p>` : "");
+      (cands.length ? `<ul class="mt-1 space-y-1">${cands.map(c=>`<li>· A <b style="color:${simLists[c.i].color}">${simLists[c.i].name}</b> le faltaron ${c.need<0.1?"<b>menos de 0,1 puntos</b> (menos de 1 de cada 1.000 votos)":`unos <b>${f1(c.need)} puntos</b> (unos ${Math.round(c.need*10)} de cada 1.000 votos)`} ${c.barrier?"para superar la barrera del 3%":(c.i===last.i?"para un escaño más":`para quitarle ese último escaño a ${simLists[last.i].name}`)}.</li>`).join("")}</ul>` : "") + (cands.some(c=>c.need<0.3) ? `<p class="text-xs text-slate-500">Margen muy ajustado: aquí se usan porcentajes redondeados a un decimal, y el escaño real lo decidieron los votos exactos.</p>` : "");
   }
   let diffNote = "";
   if(real && !showOff){
@@ -1808,7 +1808,10 @@ function renderSim(){
     const mism = order.some(i=>seats[i]!==simLists[i].off);
     diffNote = mism ? `<p class="text-amber-300">Tu escenario cambia el reparto respecto a 2023 (diferencias en ámbar).</p>` : `<p class="text-emerald-300">Con estos porcentajes el reparto coincide con el resultado oficial de 2023.</p>`;
   }
-  $("#simNote").innerHTML = `<div class="rounded-lg bg-slate-900/60 border border-slate-700 p-3 space-y-1.5">
+  const queue = `<div class="mb-1"><p class="mb-1.5">Así se reparten los <b>${M}</b> escaños, uno a uno (el primero, al que más votos tiene):</p>
+    <div class="flex flex-wrap gap-1">${seatOrder.map((w,k)=>`<span class="inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-xs ${k===seatOrder.length-1?"border-amber-400":"border-slate-600"}" style="background:${simLists[w.i].color}22"><span class="text-slate-400">${k+1}º</span><b style="color:${simLists[w.i].color}">${simLists[w.i].name}</b></span>`).join("")}</div>
+    <p class="text-xs text-slate-400 mt-1.5">Un voto más a un partido solo cambia el resultado si ese partido está cerca de ganar el último escaño (recuadro ámbar). Mira abajo a quién le faltó menos.</p></div>`;
+  $("#simNote").innerHTML = `<div class="rounded-lg bg-slate-900/60 border border-slate-700 p-3 space-y-1.5">${queue}
     <p>Con <b>${M}</b> escaño${M>1?"s":""}, más del <b class="text-sky-300">${f1(guar)}%</b> de los votos garantiza un escaño.</p>
     <p>Votos que se quedan sin representación: <b class="${lost>15?"text-red-300":"text-amber-300"}">${f1(lost)}%</b>.</p>
     ${close}${diffNote}</div>`;
