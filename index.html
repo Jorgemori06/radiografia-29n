@@ -251,7 +251,7 @@
         <button class="btn flex-1 sm:flex-none px-3 py-2 rounded-md" data-mode="free">Ejemplo libre</button>
       </div>
       <div class="flex flex-wrap gap-x-4 gap-y-3 items-end mb-3">
-        <div class="w-full sm:w-auto"><label class="block text-xs text-slate-400 mb-1" for="simProv">Provincia</label><select id="simProv" class="w-full sm:w-auto"></select></div>
+        <div class="w-full sm:w-auto"><label class="block text-xs text-slate-400 mb-1" for="simProv" id="simProvLbl">Provincia</label><select id="simProv" class="w-full sm:w-auto"></select></div>
         <div id="seatsWrap"><label class="block text-xs text-slate-400 mb-1" for="simSeats">Escaños</label><input type="number" inputmode="numeric" id="simSeats" min="1" max="38" value="5" class="w-20"></div>
         <label class="flex items-center gap-2 text-sm py-2" id="simNewWrap"><input type="checkbox" id="simNew" class="w-4 h-4"> Reparto del 29N</label>
         <label class="flex items-center gap-2 text-sm py-2"><input type="checkbox" id="simBarrier" class="w-4 h-4" checked> Barrera del 3%</label>
@@ -1749,7 +1749,8 @@ function buildSimInputs(){
   $$("[data-sv]").forEach(inp=>inp.addEventListener("input",()=>{ simLists[+inp.dataset.sv].v = Math.max(0, parseFloat(String(inp.value).replace(",","."))||0); renderSim(); }));
   $("#simHelp").innerHTML = simMode==="real"
     ? `Porcentajes de voto válido en 2023 (sin contar «otros»). Activa «Reparto del 29N» para aplicar los escaños de este año: Madrid pasa de 37 a 38 y Cádiz de 9 a 8. <button class="src" id="simReset">Restaurar datos de 2023</button>`
-    : `Datos inventados para entender el mecanismo. Cambia el número de escaños o los porcentajes.`;
+    : `Ejemplo con <b>partidos y porcentajes inventados</b> (Lista A, B…), no son datos de ninguna provincia: de la provincia elegida solo se copia el número de escaños. Cambia los porcentajes o los escaños para ver cómo cambia el reparto. Para ver los datos reales, pulsa «Resultados reales 2023».`;
+  const lbl = $("#simProvLbl"); if(lbl) lbl.textContent = simMode==="real" ? "Provincia" : "Copiar nº de escaños de";
   const rb = $("#simReset"); if(rb) rb.addEventListener("click",()=>{ loadReal($("#simProv").value); buildSimInputs(); renderSim(); });
 }
 function initSim(){
@@ -1823,7 +1824,7 @@ function renderSim(){
   mkChart("simChart",{type:"bar",data:{labels:order.map(i=>simLists[i].name),datasets:[
     {label:"% de voto",data:order.map(i=>+pc[i].toFixed(1)),backgroundColor:"#64748b"},
     {label:"% de escaños",data:order.map(i=>+(seats[i]/M*100).toFixed(1)),backgroundColor:order.map(i=>simLists[i].color)}]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom"},title:{display:true,text:"Voto vs. escaños",color:"#e2e8f0"}},scales:{y:{beginAtZero:true,ticks:{callback:v=>v+"%"}}}}});
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom",labels:{generateLabels:ch=>Chart.defaults.plugins.legend.labels.generateLabels(ch).map((l,k)=>k===1?Object.assign(l,{text:"% de escaños (color de cada lista)",fillStyle:"#e2e8f0",strokeStyle:"#e2e8f0"}):l)}},title:{display:true,text:"Voto vs. escaños",color:"#e2e8f0"}},scales:{y:{beginAtZero:true,ticks:{callback:v=>v+"%"}}}}});
 }
 function renderThreshold(){
   const ms = Array.from({length:37},(_,i)=>i+1);
