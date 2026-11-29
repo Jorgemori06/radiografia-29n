@@ -315,7 +315,7 @@
 
 <footer class="border-t border-slate-700/60 mt-10">
   <div class="max-w-7xl mx-auto px-4 py-6 text-xs text-slate-500 space-y-2">
-    <p><b class="text-slate-400">Datos verificados a 28 de noviembre de 2026.</b> La situación procesal cambia rápido: una sentencia recurrible puede revocarse y un proceso abierto puede archivarse. Usa los enlaces de cada hecho para comprobar su estado antes de citarlo.</p>
+    <p><b class="text-slate-400">Datos verificados a 29 de noviembre de 2026.</b> La situación procesal cambia rápido: una sentencia recurrible puede revocarse y un proceso abierto puede archivarse. Usa los enlaces de cada hecho para comprobar su estado antes de citarlo.</p>
     <p>Las posiciones de cada partido en las 50 preguntas son una estimación editorial a partir de programas, votaciones y declaraciones públicas, en escala –2 a +2. Se pueden discutir, y por eso están en el código, editables (arrays <code>QROWS</code>, <code>OVERRIDES</code> y <code>PARTIES</code>). La afinidad es una aproximación matemática, no una recomendación de voto.</p>
   </div>
 </footer>
@@ -327,7 +327,7 @@
    FECHAS CLAVE Y FUENTES
    ============================================================ */
 const ELECTION_DATE = new Date("2026-11-29T09:00:00+01:00");
-const VERIFIED = "28 nov 2026";
+const VERIFIED = "29 nov 2026";
 const SITE_URL = "https://radiografia-29n.vercel.app/";
 const SHARE_TEXT = "Radiografía Electoral 29N: encuestas, fichas de partidos con sentencias y hemeroteca, simulador D'Hondt y un test (rápido de 15 preguntas o completo de 50) para ver con quién coincides.";
 const S = {
@@ -1185,11 +1185,26 @@ const SEATS = {
    seats va ordenado de izquierda a derecha, como SEATS.enc (así se pinta el hemiciclo),
    s = escaños y v = % de voto. Mientras sea null, la web muestra las encuestas.
    ============================================================ */
-const RESULTS29 = null;
+const RESULTS29 = {hora:"23:18", escrutado:95.99, final:false, s:"https://29neleccionesgenerales.es/",
+ seats:[
+  {id:"adel", label:"Adelante And.", c:"#fda4af", s:4, v:null},
+  {id:"compromis", label:"Compromís", c:"#a855f7", s:3, v:null},
+  {id:"fa", label:"Frente Amplio", c:"#c026d3", s:10, v:null},
+  {id:"bildu", label:"EH Bildu", c:"#2dd4bf", s:7, v:null},
+  {id:"erc", label:"ERC", c:"#facc15", s:11, v:null},
+  {id:"bng", label:"BNG", c:"#7dd3fc", s:3, v:null},
+  {id:"psoe", label:"PSOE", c:"#ef4444", s:115, v:null},
+  {id:"pnv", label:"PNV", c:"#22c55e", s:3, v:null},
+  {id:"junts", label:"Junts", c:"#06b6d4", s:5, v:null},
+  {id:"cc", label:"CC", c:"#fb923c", s:2, v:null},
+  {id:"upn", label:"UPN", c:"#94a3b8", s:2, v:null},
+  {id:"pp", label:"PP", c:"#3b82f6", s:133, v:null},
+  {id:"vox", label:"Vox", c:"#84cc16", s:52, v:null}
+ ]};
 const CLOSE_29N = new Date("2026-11-29T20:00:00+01:00");
 if(RESULTS29){
   SEATS.res = RESULTS29.seats.map(x=>({id:x.id, label:x.label, s:x.s, c:x.c}));
-  const sb = document.getElementById("scenarioBtns");
+  const sb = typeof document!=="undefined" ? document.getElementById("scenarioBtns") : null;
   if(sb) sb.insertAdjacentHTML("afterbegin", `<button class="chip btn px-3 py-1.5 rounded-full" data-sc="res">Escrutinio 29N</button>`);
 }
 /* Desde el cierre de los colegios se ocultan las encuestas para no mezclarlas con el escrutinio */
