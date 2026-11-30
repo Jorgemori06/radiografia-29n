@@ -1,5 +1,8 @@
 # Radiografía Electoral 29N: mantenimiento
 
+> **Web archivada el 30 nov 2026.** Las tareas programadas están desactivadas y no se hacen más
+> revisiones salvo que Jorge lo pida expresamente.
+
 Web estática (un solo `index.html`) sobre las elecciones generales del 29 de noviembre de 2026.
 Cada push a `main` se publica solo en https://radiografia-29n.vercel.app/ (Vercel, plan gratuito).
 El autor es Jorge, que la comparte con familia y amigos. Habla en español informal y directo.
