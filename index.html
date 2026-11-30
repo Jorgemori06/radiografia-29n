@@ -315,7 +315,7 @@
 
 <footer class="border-t border-slate-700/60 mt-10">
   <div class="max-w-7xl mx-auto px-4 py-6 text-xs text-slate-500 space-y-2">
-    <p><b class="text-slate-400">Datos verificados a 29 de noviembre de 2026.</b> La situación procesal cambia rápido: una sentencia recurrible puede revocarse y un proceso abierto puede archivarse. Usa los enlaces de cada hecho para comprobar su estado antes de citarlo.</p>
+    <p><b class="text-slate-400">Datos verificados a 30 de noviembre de 2026.</b> La situación procesal cambia rápido: una sentencia recurrible puede revocarse y un proceso abierto puede archivarse. Usa los enlaces de cada hecho para comprobar su estado antes de citarlo.</p>
     <p>Las posiciones de cada partido en las 50 preguntas son una estimación editorial a partir de programas, votaciones y declaraciones públicas, en escala –2 a +2. Se pueden discutir, y por eso están en el código, editables (arrays <code>QROWS</code>, <code>OVERRIDES</code> y <code>PARTIES</code>). La afinidad es una aproximación matemática, no una recomendación de voto.</p>
   </div>
 </footer>
@@ -327,7 +327,7 @@
    FECHAS CLAVE Y FUENTES
    ============================================================ */
 const ELECTION_DATE = new Date("2026-11-29T09:00:00+01:00");
-const VERIFIED = "29 nov 2026";
+const VERIFIED = "30 nov 2026";
 const SITE_URL = "https://radiografia-29n.vercel.app/";
 const SHARE_TEXT = "Radiografía Electoral 29N: encuestas, fichas de partidos con sentencias y hemeroteca, simulador D'Hondt y un test (rápido de 15 preguntas o completo de 50) para ver con quién coincides.";
 const S = {
@@ -526,6 +526,7 @@ const S = {
   debate26Aud:"https://theobjective.com/medios/2026-11-27/debate-cuatro-102-millones-espectadores-cuota/",
   docs29n:"https://www.articulo14.es/sociedad/se-puede-votar-con-el-dni-caducado-documentos-validos-para-el-29n-20261112.html",
   koldoSigue:"https://www.infobae.com/espana/agencias/2026/11/26/el-juez-recuerda-a-koldo-garcia-que-sigue-imputado-por-contratos-que-no-juzgo-el-supremo/",
+  res29N:"https://theobjective.com/espana/politica/2026-11-29/eleccions-generales-29-n-directo-urnas-gobierno/directo/",
   g2023:"https://en.wikipedia.org/wiki/2023_Spanish_general_election"
 };
 
@@ -946,7 +947,8 @@ const TIMELINE = [
   {d:"2026-11-26", p:["general"], t:"electoral", x:"La Sala de lo Contencioso del Supremo rechaza el recurso de reposición de la Abogacía del Estado contra su orden a la Junta Electoral Central sobre la «ley de nietos», sin modificar ni ampliar la medida cautelar. Confirma así que los 11.283 nacionalizados que residen en España tampoco podrán votar el 29N. Se mantiene la excepción de quienes acrediten descender de exiliados.", s:S.nietosReposicion},
   {d:"2026-11-26", p:["psoe","pp","vox","fa"], t:"electoral", x:"Se celebra el debate entre Sánchez (PSOE), Feijóo (PP), Abascal (Vox) y Colau (Frente Amplio), organizado por la Academia de la Televisión y moderado por María Casado. Según Barlovento Comunicación, con datos de Fifty5Blue, tiene una audiencia media de 10,2 millones de espectadores, una cuota de pantalla del 70,5% y 16,2 millones de espectadores únicos.", s:S.debate26Aud},
   {d:"2026-11-26", p:["psoe"], t:"proceso", x:"El juez de la Audiencia Nacional Ismael Moreno rechaza archivar la investigación a Koldo García por los contratos de mascarillas de los servicios de salud de Canarias y Baleares, que el Supremo no juzgó: considera que «subsisten los motivos que llevaron a la imputación». Sigue el criterio de Anticorrupción. La defensa alega que se le investiga dos veces por lo mismo y tiene pendiente un recurso ante la Sala de lo Penal.", s:S.koldoSigue},
-  {d:"2026-11-27", p:["general"], t:"electoral", x:"El presidente de la Junta Electoral Central, Eduardo Calvo, traslada al Ministerio de Defensa un escrito del PP y le pide que adopte las medidas a su alcance para facilitar el voto de los militares de la UME desplegados en El Hierro por la crisis migratoria (120, según el PP). Defensa responde que su derecho al voto está garantizado y que tomará medidas para permitirlo.", s:S.umeHierro}
+  {d:"2026-11-27", p:["general"], t:"electoral", x:"El presidente de la Junta Electoral Central, Eduardo Calvo, traslada al Ministerio de Defensa un escrito del PP y le pide que adopte las medidas a su alcance para facilitar el voto de los militares de la UME desplegados en El Hierro por la crisis migratoria (120, según el PP). Defensa responde que su derecho al voto está garantizado y que tomará medidas para permitirlo.", s:S.umeHierro},
+  {d:"2026-11-29", p:["general"], t:"electoral", x:"Elecciones generales. Escrutinio provisional del Congreso al 99,99%: PP, 132 escaños; PSOE, 116; Vox, 52; ERC, 11; Frente Amplio, 10; EH Bildu, 7; Junts, 5; Adelante Andalucía, 4; Compromís, 3; BNG, 3; PNV, 3; Coalición Canaria, 2; UPN, 2 (en candidatura conjunta con el PP).", s:S.res29N}
 ];
 
 /* ============================================================
@@ -1185,21 +1187,21 @@ const SEATS = {
    seats va ordenado de izquierda a derecha, como SEATS.enc (así se pinta el hemiciclo),
    s = escaños y v = % de voto. Mientras sea null, la web muestra las encuestas.
    ============================================================ */
-const RESULTS29 = {hora:"23:29", escrutado:97.42, final:false, s:"https://www.andaluciainformacion.es/andalucia/resultados-elecciones-generales-2026-directo-escrutinio-reacciones-29n/202611292000553552323.html",
+const RESULTS29 = {hora:"05:21", escrutado:99.99, final:false, s:"https://theobjective.com/espana/politica/2026-11-29/eleccions-generales-29-n-directo-urnas-gobierno/directo/",
  seats:[
-  {id:"adel", label:"Adelante And.", c:"#fda4af", s:4, v:1.90},
-  {id:"compromis", label:"Compromís", c:"#a855f7", s:3, v:null},
-  {id:"fa", label:"Frente Amplio", c:"#c026d3", s:10, v:null},
-  {id:"bildu", label:"EH Bildu", c:"#2dd4bf", s:7, v:null},
-  {id:"erc", label:"ERC", c:"#facc15", s:11, v:null},
-  {id:"bng", label:"BNG", c:"#7dd3fc", s:3, v:null},
-  {id:"psoe", label:"PSOE", c:"#ef4444", s:115, v:28.87},
-  {id:"pnv", label:"PNV", c:"#22c55e", s:3, v:null},
-  {id:"junts", label:"Junts", c:"#06b6d4", s:5, v:null},
-  {id:"cc", label:"CC", c:"#fb923c", s:2, v:null},
-  {id:"upn", label:"UPN", c:"#94a3b8", s:2, v:null},
-  {id:"pp", label:"PP", c:"#3b82f6", s:133, v:32.55},
-  {id:"vox", label:"Vox", c:"#84cc16", s:52, v:16.06}
+  {id:"adel", label:"Adelante And.", c:"#fda4af", s:4, v:1.91},
+  {id:"compromis", label:"Compromís", c:"#a855f7", s:3, v:1.39},
+  {id:"fa", label:"Frente Amplio", c:"#c026d3", s:10, v:5.07},
+  {id:"bildu", label:"EH Bildu", c:"#2dd4bf", s:7, v:1.81},
+  {id:"erc", label:"ERC", c:"#facc15", s:11, v:3.00},
+  {id:"bng", label:"BNG", c:"#7dd3fc", s:3, v:1.01},
+  {id:"psoe", label:"PSOE", c:"#ef4444", s:116, v:28.87},
+  {id:"pnv", label:"PNV", c:"#22c55e", s:3, v:0.90},
+  {id:"junts", label:"Junts", c:"#06b6d4", s:5, v:1.51},
+  {id:"cc", label:"CC", c:"#fb923c", s:2, v:0.45},
+  {id:"upn", label:"UPN", c:"#94a3b8", s:2, v:0.41},
+  {id:"pp", label:"PP", c:"#3b82f6", s:132, v:32.53},
+  {id:"vox", label:"Vox", c:"#84cc16", s:52, v:16.10}
  ]};
 const CLOSE_29N = new Date("2026-11-29T20:00:00+01:00");
 if(RESULTS29){
